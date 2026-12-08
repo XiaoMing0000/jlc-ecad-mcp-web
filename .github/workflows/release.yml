@@ -38,8 +38,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
-          registry-url: 'https://registry.npmjs.org'
           package-manager-cache: false
+          # No registry-url: it writes //registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN},
+          # which makes npm skip Trusted Publishing (OIDC) and fail with E404.
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
