@@ -2,7 +2,7 @@
 
 [English](./README.en.md) | 简体中文
 
-[![CI](https://github.com/XiaoMing0000/jlc-ecad-mcp-web/actions/workflows/publish.yml/badge.svg)](https://github.com/XiaoMing0000/jlc-ecad-mcp-web/actions/workflows/publish.yml)
+[![CI](https://github.com/XiaoMing0000/jlc-ecad-mcp-web/actions/workflows/ci.yml/badge.svg)](https://github.com/XiaoMing0000/jlc-ecad-mcp-web/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/jlc-ecad-mcp-web.svg)](https://www.npmjs.com/package/jlc-ecad-mcp-web)
 
 用于 [JLC ECAD（嘉立创 ECAD）](https://www.jlc-ecad.com/editor) 后端接口的 MCP Server，通过 **stdio** 与 AI 客户端通信。
@@ -301,7 +301,7 @@ node dist/index.js login
 
 ## CI 与发布
 
-CI 在 push 到 `main` 和 PR 时运行（Node 22 / 24）：`fmt:check`、`lint:check`、`smoke`，并执行 `npm pack --dry-run` 校验发布内容。工作流见 [.github/workflows/publish.yml](.github/workflows/publish.yml)。
+CI 在 push 到 `main` 和 PR 时运行（Node 22 / 24）：`fmt:check`、`lint:check`、`smoke`，并执行 `npm pack --dry-run` 校验发布内容。工作流见 [.github/workflows/ci.yml](.github/workflows/ci.yml)。
 
 发布由 `vX.Y.Z` 标签触发（[.github/workflows/release.yml](.github/workflows/release.yml)）：校验标签与 `package.json` 的 `version` 一致，运行同样的检查，构建后用 npm Trusted Publishing（OIDC）执行 `npm publish --access=public`，并创建 GitHub Release。
 
