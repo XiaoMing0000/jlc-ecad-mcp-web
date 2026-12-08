@@ -48,7 +48,7 @@ npm publish --access public            # only when the user explicitly asks to p
 
 CI and release:
 
-- `.github/workflows/publish.yml` runs on pushes to `main` and pull requests (Node 22/24): `fmt:check`, `lint:check`, `smoke`, and `npm pack --dry-run`.
+- `.github/workflows/ci.yml` runs on pushes to `main` and pull requests (Node 22/24): `fmt:check`, `lint:check`, `smoke`, and `npm pack --dry-run`.
 - `.github/workflows/release.yml` runs on `vX.Y.Z` tags (or manual dispatch): validates that the tag equals `package.json` `version`, runs the same checks, builds, publishes with `npm publish --access=public` using npm Trusted Publishing (OIDC), and creates a GitHub Release.
 - No `NPM_TOKEN` is needed: configure a Trusted Publisher on npm for `XiaoMing0000/jlc-ecad-mcp-web`, workflow `release.yml`, empty environment. The job needs `id-token: write`; the GitHub Release uses the default `GITHUB_TOKEN`.
 - Published files come from the `files` whitelist (`dist`, `README.md`, `README.en.md`, `LICENSE`); `prepack` builds `dist`, and npm includes `package.json` automatically. `src/`, `scripts/`, `docs/`, `.github/`, and `config/` are not published.
@@ -168,7 +168,7 @@ There is no unit-test framework. `scripts/smoke-test.mjs` is the only automated 
 - `src/version.ts` reads `../package.json` relative to `import.meta.url`; keep the `dist/index.js` ↔ `package.json` layout when changing build output.
 - `dist/` and the legacy project-local `.jlc-ecad-mcp/` directory are gitignored. `package.json` `files` publishes only `dist`, READMEs, and LICENSE; `prepack` runs the build.
 - `.mcp.json` runs `node dist/index.js`, so build before using the project-scoped MCP server.
-- `.github/workflows/publish.yml` covers pushes to `main` and PRs; `.github/workflows/release.yml` publishes on `v*` tags (or manual dispatch) after checking the tag against `package.json` and running the same verification steps.
+- `.github/workflows/ci.yml` covers pushes to `main` and PRs; `.github/workflows/release.yml` publishes on `v*` tags (or manual dispatch) after checking the tag against `package.json` and running the same verification steps.
 
 ## Credential files and cleanup
 

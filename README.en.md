@@ -2,7 +2,7 @@
 
 English | [简体中文](./README.md)
 
-[![CI](https://github.com/XiaoMing0000/jlc-ecad-mcp-web/actions/workflows/publish.yml/badge.svg)](https://github.com/XiaoMing0000/jlc-ecad-mcp-web/actions/workflows/publish.yml)
+[![CI](https://github.com/XiaoMing0000/jlc-ecad-mcp-web/actions/workflows/ci.yml/badge.svg)](https://github.com/XiaoMing0000/jlc-ecad-mcp-web/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/jlc-ecad-mcp-web.svg)](https://www.npmjs.com/package/jlc-ecad-mcp-web)
 
 An MCP server (stdio) for the [JLC ECAD](https://www.jlc-ecad.com/editor) editor backend API.
@@ -301,7 +301,7 @@ node dist/index.js login
 
 ## CI and release
 
-CI runs on pushes to `main` and on pull requests (Node 22 / 24): `fmt:check`, `lint:check`, `smoke`, and `npm pack --dry-run` to verify the published contents. See [.github/workflows/publish.yml](.github/workflows/publish.yml).
+CI runs on pushes to `main` and on pull requests (Node 22 / 24): `fmt:check`, `lint:check`, `smoke`, and `npm pack --dry-run` to verify the published contents. See [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 Releases are triggered by `vX.Y.Z` tags ([.github/workflows/release.yml](.github/workflows/release.yml)): the workflow checks that the tag matches `package.json` `version`, runs the same checks, builds, publishes with npm Trusted Publishing (OIDC) via `npm publish --access=public`, and creates a GitHub Release.
 
