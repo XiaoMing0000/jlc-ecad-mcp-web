@@ -3,7 +3,7 @@
 Most files in this directory are generated from the JLC ECAD desktop app's MCP
 catalog; do not edit the generated ones by hand. The hand-written tools are
 `user.ts` (`jlc_ecad_get_user` and user settings), `auth.ts` (`jlc_ecad_login`), `eda.ts` (the
-EDA component/device searches), `parts-web.ts` (web-only parts endpoints),
+ECAD component/device searches), `parts-web.ts` (web-only parts endpoints),
 `product.ts` (product catalog endpoints), `rights.ts` (ERP/member endpoints),
 `beta.ts` (beta program), `category.ts` (category endpoints),
 `macro-upload.ts` (macro data upload), `team.ts` (team management), and the

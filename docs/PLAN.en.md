@@ -1,4 +1,4 @@
-# jlc-ecad-mcp Implementation Plan
+# jlc-ecad-mcp-web Implementation Plan
 
 English | [简体中文](./PLAN.md)
 
@@ -7,9 +7,9 @@ English | [简体中文](./PLAN.md)
 
 ## 1. Project Goals
 
-Wrap the backend API of the [JLC EDA editor](https://www.jlc-ecad.com/editor) in an MCP (Model Context Protocol) server that communicates over **stdio**, and publish it to [npmjs.com](https://www.npmjs.com/) as `jlc-ecad-mcp`.
+Wrap the backend API of the [JLC ECAD editor](https://www.jlc-ecad.com/editor) in an MCP (Model Context Protocol) server that communicates over **stdio**, and publish it to [npmjs.com](https://www.npmjs.com/) as `jlc-ecad-mcp-web`.
 
-Users can configure the server in Claude Desktop, Claude Code, Cursor, or any other MCP-compatible client, letting the model read JLC EDA data as the currently signed-in user.
+Users can configure the server in Claude Desktop, Claude Code, Cursor, or any other MCP-compatible client, letting the model read JLC ECAD data as the currently signed-in user.
 
 Core requirements:
 
@@ -83,7 +83,7 @@ Login-related research:
 MCP Client (Claude Desktop / Claude Code / Cursor)
         │  JSON-RPC over stdio
         ▼
-jlc-ecad-mcp (Node.js process)
+jlc-ecad-mcp-web (Node.js process)
         │
         ├── MCP Server (@modelcontextprotocol/sdk)
         ├── Tool layer: input validation, result formatting
@@ -104,7 +104,7 @@ Design requirements:
 ## 4. Directory Structure (target)
 
 ```text
-jlc-ecad-mcp/
+jlc-ecad-mcp-web/
 ├── docs/
 │   ├── PLAN.md                 # Chinese version
 │   ├── PLAN.en.md              # This file (English)
@@ -125,8 +125,8 @@ jlc-ecad-mcp/
 │   │   ├── cookies.ts          # Network.getAllCookies + domain/path filter + local save
 │   │   └── login-watch.ts      # Watch /api/editor/user, save both cookie stores
 │   ├── cli/
-│   │   ├── login.ts            # `jlc-ecad-mcp login` subcommand
-│   │   └── cdp-cookies.ts      # `jlc-ecad-mcp cdp-cookies` subcommand
+│   │   ├── login.ts            # `jlc-ecad-mcp-web login` subcommand
+│   │   └── cdp-cookies.ts      # `jlc-ecad-mcp-web cdp-cookies` subcommand
 │   ├── api/
 │   │   ├── client.ts           # fetch wrapper: cookies, timeout, errors, binary responses
 │   │   ├── errors.ts           # ApiError / AuthRequiredError
@@ -208,11 +208,11 @@ The passport / editor cookie snapshots are separate files:
 When signed out, the tool returns a message like:
 
 ```text
-Not logged in to JLC EDA (API code 401).
+Not logged in to JLC ECAD (API code 401).
 
 Ask the user whether they want to sign in. Do not start login automatically.
 If yes, run the CLI login:
-  npx -y jlc-ecad-mcp login
+  npx -y jlc-ecad-mcp-web login
   (from this repository: node dist/index.js login)
 After it completes, call jlc_ecad_get_user again.
 If the client cannot run shell commands, call jlc_ecad_login with {"confirm": true}.
@@ -239,7 +239,7 @@ The cookie is read on every request, so no restart is needed after updating it.
 
 ### M2: Login Guidance and Session Persistence (multi-level fallback)
 
-- [x] `jlc-ecad-mcp login` subcommand and `jlc_ecad_login` MCP tool.
+- [x] `jlc-ecad-mcp-web login` subcommand and `jlc_ecad_login` MCP tool.
 - [x] Check the current editor session with `/api/editor/user`; return immediately when signed in.
 - [x] Validate `<config-dir>/editor-cookies.json` via `/api/editor/user`; save the session when it works.
 - [x] Use `<config-dir>/passport-cookies.json` with CAS `check-login`; when a code is returned, call `/api/editor/login`, save editor cookies + session, and validate `/api/editor/user`.
@@ -272,7 +272,7 @@ Each endpoint gets its own tool whose description states whether login is requir
 
 ### M4: Publishing and Maintenance
 
-- [ ] `npm publish --access public` (package name `jlc-ecad-mcp`).
+- [ ] `npm publish --access public` (package name `jlc-ecad-mcp-web`).
 - [ ] Set up GitHub Actions: build + test + publish on tags (using `NPM_TOKEN`).
 - [ ] Add configuration examples for common MCP clients to the README.
 - [ ] Follow SemVer for versions and Conventional Commits for messages (the repo already enforces this with hooks).
@@ -287,7 +287,7 @@ Each endpoint gets its own tool whose description states whether login is requir
 - [x] Optional `ownerUuid`/`owner_uuid` values are filled with the current user's UUID (cached per cookie); the generator records them in `ownerParams`, and required owner parameters are never filled implicitly.
 - [x] McpServer validates `tools/call` arguments with Zod and the executor has no second validation pass; zod is bundled by esbuild, so the package still has zero runtime dependencies.
 - [x] `scripts/import-ecad-catalog.mjs` regenerates the catalog from a newer desktop app.
-- [x] The smoke test covers the 141-tool list, GET query parameters, path encoding, destructive confirmation, the EDA searches, the web-only parts operations, the product catalog, the rights/beta endpoints, the category endpoints, the macro data upload, team management, and the user settings endpoints.
+- [x] The smoke test covers the 141-tool list, GET query parameters, path encoding, destructive confirmation, the ECAD searches, the web-only parts operations, the product catalog, the rights/beta endpoints, the category endpoints, the macro data upload, team management, and the user settings endpoints.
 - Note: tools that only exist on the desktop app's local server (`config_index`, `system_attribute_get_preference`, `system_attribute_get_proxy_url`, `eplan_macro_read`) are excluded by the generator and are no longer registered. Desktop schemas may differ slightly from the online API; errors include the raw response body.
 
 ## 7. npm Publishing Checklist
@@ -302,26 +302,26 @@ npm publish --access public
 
 Key `package.json` fields:
 
-- `name`: `jlc-ecad-mcp` (confirmed available on npm)
-- `bin`: `{ "jlc-ecad-mcp": "dist/index.js" }`
+- `name`: `jlc-ecad-mcp-web` (confirmed available on npm)
+- `bin`: `{ "jlc-ecad-mcp-web": "dist/index.js" }`
 - `files`: publish only `dist`, README, and LICENSE
 - `engines.node`: `>=22.18.0` (matches the build environment)
 - `prepack`: force a build before packing / publishing
 
 ## 8. Security and Compliance
 
-- Access JLC EDA endpoints only after the user explicitly configures a cookie; no built-in account.
+- Access JLC ECAD endpoints only after the user explicitly configures a cookie; no built-in account.
 - The session file is a sensitive credential: `0600` permissions, never printed or logged, never published with the package.
 - `.gitignore` must exclude `.env`, local session files, and test cookies.
 - Do not bypass website authentication or fetch unauthorized data; the tool only accesses endpoints on behalf of the user.
-- If JLC EDA changes its API or disallows third-party clients, stop using the affected endpoints and update the documentation.
+- If JLC ECAD changes its API or disallows third-party clients, stop using the affected endpoints and update the documentation.
 
 ## 9. Risks and Open Questions
 
 1. **API stability**: `/api/editor/*` has no public documentation and fields may change; keep coupling low by passing through raw JSON plus a small stable wrapper.
 2. **WAF / rate limiting**: frequent requests may trigger Alibaba Cloud WAF; limit concurrency, keep sensible timeouts, and prompt users when necessary.
 3. **Cookie lifetime**: `VEN-SESSION` defaults to `Max-Age=86400`; users must sign in again after expiry, which M2 should handle.
-4. **npm package name and repository URL**: `jlc-ecad-mcp` is currently available; the `repository` field should be confirmed once the GitHub repository exists.
+4. **npm package name and repository URL**: `jlc-ecad-mcp-web` is currently available; the `repository` field should be confirmed once the GitHub repository exists.
 5. **MCP client compatibility**: clients render stderr logs, timeouts, and tool errors differently; test in Claude Desktop and Claude Code.
 6. **CAS redirect restrictions (confirmed in practice)**: `passport.jlc.com` rejects `127.0.0.1` callbacks ("redirect domain is not whitelisted"). The localhost loopback is not used; passport cookies are exchanged via `check-login` + `/api/editor/login`, falling back to CDP.
 7. **Remote/container environments**: CDP login needs to launch Chrome on the machine hosting the MCP server/CLI; containers, remote hosts, or SSH sessions may not have a display. Use `--cookie` as a fallback.

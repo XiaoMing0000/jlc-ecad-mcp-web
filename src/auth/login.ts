@@ -162,13 +162,13 @@ async function exchangeLoginCode(code: string, cookies: Map<string, string>): Pr
 
     const text = await response.text();
     if (!response.ok) {
-      throw new Error(`The JLC EDA login endpoint returned HTTP ${response.status}.`);
+      throw new Error(`The JLC ECAD login endpoint returned HTTP ${response.status}.`);
     }
 
     const body = tryParseJson(text);
     if (isRecord(body) && body.success === false) {
       const codeText = body.code === undefined ? '' : ` (code ${String(body.code)})`;
-      throw new Error(`The JLC EDA login endpoint rejected the authorization code${codeText}.`);
+      throw new Error(`The JLC ECAD login endpoint rejected the authorization code${codeText}.`);
     }
     return;
   }
@@ -208,7 +208,7 @@ async function fetchRequest(url: URL, cookies: Map<string, string>): Promise<Res
     });
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
-    throw new Error(`Request to JLC EDA failed: ${reason}`);
+    throw new Error(`Request to JLC ECAD failed: ${reason}`);
   }
 
   captureSetCookies(response.headers, cookies);

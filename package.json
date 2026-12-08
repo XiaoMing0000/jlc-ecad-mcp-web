@@ -1,14 +1,14 @@
 {
-  "name": "jlc-ecad-mcp",
-  "version": "1.0.0",
-  "description": "MCP server (stdio) for the JLC EDA (jlc-ecad.com) editor backend API.",
+  "name": "jlc-ecad-mcp-web",
+  "version": "1.0.1",
+  "description": "MCP server (stdio) for the JLC ECAD (jlc-ecad.com) editor backend API.",
   "type": "module",
   "main": "./dist/index.js",
   "exports": {
     ".": "./dist/index.js"
   },
   "bin": {
-    "jlc-ecad-mcp": "./dist/index.js"
+    "jlc-ecad-mcp-web": "./dist/index.js"
   },
   "files": [
     "dist",
@@ -76,7 +76,7 @@
     "model-context-protocol",
     "jlc",
     "jlc-ecad",
-    "jlc-ecad-mcp",
+    "jlc-ecad-mcp-web",
     "claude"
   ],
   "homepage": "https://github.com/XiaoMing0000/jlc-ecad-mcp-web#readme",

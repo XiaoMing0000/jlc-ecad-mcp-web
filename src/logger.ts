@@ -1,4 +1,4 @@
-const PREFIX = '[jlc-ecad-mcp]';
+const PREFIX = '[jlc-ecad-mcp-web]';
 
 /**
  * MCP uses stdout for protocol traffic, so every log line must go to stderr.
