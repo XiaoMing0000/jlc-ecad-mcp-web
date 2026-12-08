@@ -1,4 +1,4 @@
-# jlc-ecad-mcp 实施计划
+# jlc-ecad-mcp-web 实施计划
 
 [English](./PLAN.en.md) | 简体中文
 
@@ -7,9 +7,9 @@
 
 ## 1. 项目目标
 
-将 [JLC EDA 编辑器](https://www.jlc-ecad.com/editor) 的后端接口封装为一个基于 **stdio** 的 MCP（Model Context Protocol）服务，并以 `jlc-ecad-mcp` 为包名发布到 [npmjs.com](https://www.npmjs.com/)。
+将 [JLC ECAD 编辑器](https://www.jlc-ecad.com/editor) 的后端接口封装为一个基于 **stdio** 的 MCP（Model Context Protocol）服务，并以 `jlc-ecad-mcp-web` 为包名发布到 [npmjs.com](https://www.npmjs.com/)。
 
-用户可以在 Claude Desktop、Claude Code、Cursor 等支持 MCP 的客户端中配置本服务，让模型以当前登录用户的身份读取 JLC EDA 的数据。
+用户可以在 Claude Desktop、Claude Code、Cursor 等支持 MCP 的客户端中配置本服务，让模型以当前登录用户的身份读取 JLC ECAD 的数据。
 
 核心需求：
 
@@ -83,7 +83,7 @@ Content-Type: application/json
 MCP Client (Claude Desktop / Claude Code / Cursor)
         │  JSON-RPC over stdio
         ▼
-jlc-ecad-mcp (Node.js process)
+jlc-ecad-mcp-web (Node.js process)
         │
         ├── MCP Server (@modelcontextprotocol/sdk)
         ├── Tool 层：参数校验、结果格式化
@@ -104,7 +104,7 @@ https://www.jlc-ecad.com/api/editor/*
 ## 4. 目录结构（目标）
 
 ```text
-jlc-ecad-mcp/
+jlc-ecad-mcp-web/
 ├── docs/
 │   ├── PLAN.md                 # 本文件（中文）
 │   ├── PLAN.en.md              # 英文版本
@@ -125,8 +125,8 @@ jlc-ecad-mcp/
 │   │   ├── cookies.ts          # Network.getAllCookies + 域名/路径过滤 + 本地保存
 │   │   └── login-watch.ts      # 监听 /api/editor/user，保存两个域名 Cookie
 │   ├── cli/
-│   │   ├── login.ts            # `jlc-ecad-mcp login` 子命令
-│   │   └── cdp-cookies.ts      # `jlc-ecad-mcp cdp-cookies` 子命令
+│   │   ├── login.ts            # `jlc-ecad-mcp-web login` 子命令
+│   │   └── cdp-cookies.ts      # `jlc-ecad-mcp-web cdp-cookies` 子命令
 │   ├── api/
 │   │   ├── client.ts           # fetch 封装：Cookie、超时、业务错误映射、二进制响应
 │   │   ├── errors.ts           # ApiError / AuthRequiredError
@@ -208,11 +208,11 @@ passport / editor Cookie 快照是独立文件：
 未登录时工具返回类似信息：
 
 ```text
-Not logged in to JLC EDA (API code 401).
+Not logged in to JLC ECAD (API code 401).
 
 Ask the user whether they want to sign in. Do not start login automatically.
 If yes, run the CLI login:
-  npx -y jlc-ecad-mcp login
+  npx -y jlc-ecad-mcp-web login
   (from this repository: node dist/index.js login)
 After it completes, call jlc_ecad_get_user again.
 If the client cannot run shell commands, call jlc_ecad_login with {"confirm": true}.
@@ -239,7 +239,7 @@ The cookie is read on every request, so no restart is needed after updating it.
 
 ### M2：登录引导与会话持久化（多级回退）
 
-- [x] `jlc-ecad-mcp login` 子命令与 `jlc_ecad_login` MCP 工具。
+- [x] `jlc-ecad-mcp-web login` 子命令与 `jlc_ecad_login` MCP 工具。
 - [x] 先用当前编辑器会话请求 `/api/editor/user`，已登录时直接返回。
 - [x] 用 `<config-dir>/editor-cookies.json` 请求 `/api/editor/user`，成功后保存会话。
 - [x] 用 `<config-dir>/passport-cookies.json` 调 CAS `check-login`；有 code 时调 `/api/editor/login`，保存 editor Cookie 和会话，再验证 `/api/editor/user`。
@@ -272,7 +272,7 @@ The cookie is read on every request, so no restart is needed after updating it.
 
 ### M4：发布与维护
 
-- [ ] `npm publish --access public`（包名 `jlc-ecad-mcp`）。
+- [ ] `npm publish --access public`（包名 `jlc-ecad-mcp-web`）。
 - [ ] 配置 GitHub Actions：tag 触发构建 + 测试 + 发布（使用 `NPM_TOKEN`）。
 - [ ] README 增加各客户端的配置示例。
 - [ ] 版本遵循 SemVer；提交信息遵循 Conventional Commits（仓库已有钩子校验）。
@@ -287,7 +287,7 @@ The cookie is read on every request, so no restart is needed after updating it.
 - [x] 可选 `ownerUuid`/`owner_uuid` 自动填入当前用户 UUID（按 Cookie 缓存），生成器把该信息写入 `ownerParams`；必填的 owner 参数不会被隐式填入。
 - [x] McpServer 用 Zod 校验 `tools/call` 参数，执行器不再单独校验；zod 经 esbuild 打包，包仍保持零运行时依赖。
 - [x] `scripts/import-ecad-catalog.mjs` 可从新版桌面端重新生成目录。
-- [x] smoke test 覆盖工具列表（141 个）、GET query、路径参数编码、破坏性确认、EDA 检索、部件 Web 操作、产品目录、权益/公测接口、分类接口、宏数据上传、团队管理和用户设置接口。
+- [x] smoke test 覆盖工具列表（141 个）、GET query、路径参数编码、破坏性确认、ECAD 检索、部件 Web 操作、产品目录、权益/公测接口、分类接口、宏数据上传、团队管理和用户设置接口。
 - 说明：仅桌面端本地可用的工具（`config_index`、`system_attribute_get_preference`、`system_attribute_get_proxy_url`、`eplan_macro_read`）已由生成器排除，不再注册；桌面端 schema 与线上接口可能存在差异，错误响应会原样返回。
 
 ## 7. npm 发布清单
@@ -302,26 +302,26 @@ npm publish --access public
 
 `package.json` 关键字段：
 
-- `name`: `jlc-ecad-mcp`（已确认 npm 上未被占用）
-- `bin`: `{ "jlc-ecad-mcp": "dist/index.js" }`
+- `name`: `jlc-ecad-mcp-web`（已确认 npm 上未被占用）
+- `bin`: `{ "jlc-ecad-mcp-web": "dist/index.js" }`
 - `files`: 只发布 `dist`、README、LICENSE
 - `engines.node`: `>=22.18.0`（与构建环境一致）
 - `prepack`: 发布 / 打包前强制构建
 
 ## 8. 安全与合规
 
-- 仅在用户明确配置 Cookie 后访问 JLC EDA 接口；不内置任何账号。
+- 仅在用户明确配置 Cookie 后访问 JLC ECAD 接口；不内置任何账号。
 - 会话文件属于敏感凭据：`0600` 权限、不打印、不写入日志、不随包发布。
 - `.gitignore` 需排除 `.env`、本地会话文件与测试 Cookie。
 - 不绕过网站鉴权、不抓取未授权数据；本工具只代表用户本人访问其有权访问的接口。
-- 若 JLC EDA 调整接口或明确禁止第三方客户端访问，应停止相关接口并更新文档。
+- 若 JLC ECAD 调整接口或明确禁止第三方客户端访问，应停止相关接口并更新文档。
 
 ## 9. 风险与待确认
 
 1. **接口稳定性**：`/api/editor/*` 未公开文档，字段可能变化；需要以「透传原始 JSON + 稳定包装字段」降低耦合。
 2. **WAF / 风控**：频繁请求可能触发阿里云 WAF；需限制并发、保留合理超时、必要时提示用户。
 3. **登录 Cookie 有效期**：`VEN-SESSION` 默认 `Max-Age=86400`；过期后需要重新登录，M2 需处理。
-4. **npm 包名与仓库地址**：包名 `jlc-ecad-mcp` 当前可用；`repository` 字段需在 GitHub 仓库创建后确认。
+4. **npm 包名与仓库地址**：包名 `jlc-ecad-mcp-web` 当前可用；`repository` 字段需在 GitHub 仓库创建后确认。
 5. **MCP 客户端兼容性**：不同客户端对 stderr 日志、超时和工具错误展示不同，需要在 Claude Desktop / Claude Code 实测。
 6. **CAS 回跳限制（已实测）**：`passport.jlc.com` 不允许 `127.0.0.1` 回调，提示“回调域名未配置到白名单”。因此不使用 localhost 回环；passport Cookie 通过 `check-login` + `/api/editor/login` 换取编辑器会话，失败时再走 CDP。
 7. **远程/容器环境**：CDP 登录需要在运行 MCP Server/CLI 的机器上启动 Chrome；容器、远程主机或 SSH 场景下可能无法显示浏览器，需要在该机器内运行或使用 `--cookie` 兜底。

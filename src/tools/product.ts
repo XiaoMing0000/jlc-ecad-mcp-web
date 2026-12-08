@@ -13,7 +13,7 @@ export const GET_PRODUCT_FILTERS_TOOL = {
   name: 'jlc_ecad_get_product_filters',
   title: 'Get product filter options',
   description:
-    'Read the JLC EDA product catalog filter options with GET /api/editor/product/filter. ' +
+    'Read the JLC ECAD product catalog filter options with GET /api/editor/product/filter. ' +
     'Returns the raw JSON response from the editor backend.',
   inputSchema: z.looseObject({
     pageNum: z.number().int().min(1).describe('1-based page number.'),
@@ -35,7 +35,7 @@ export const LIST_PRODUCTS_TOOL = {
   name: 'jlc_ecad_list_products',
   title: 'List products (GET)',
   description:
-    'List JLC EDA product catalog entries with GET /api/editor/product/list, passing the query in the URL. ' +
+    'List JLC ECAD product catalog entries with GET /api/editor/product/list, passing the query in the URL. ' +
     'Use jlc_ecad_list_products_post to search by keyword with POST /api/editor/product/search. ' +
     'Returns the raw JSON response from the editor backend.',
   inputSchema: z.looseObject({
@@ -58,7 +58,7 @@ export const LIST_PRODUCTS_POST_TOOL = {
   name: 'jlc_ecad_list_products_post',
   title: 'List products (POST)',
   description:
-    'Search JLC EDA product catalog entries with POST /api/editor/product/search, sending pageNum, pageSize, and keyword as a JSON body. ' +
+    'Search JLC ECAD product catalog entries with POST /api/editor/product/search, sending pageNum, pageSize, and keyword as a JSON body. ' +
     'Returns the raw JSON response from the editor backend.',
   inputSchema: z.looseObject({
     pageNum: z.number().int().min(1).describe('1-based page number.'),
@@ -76,7 +76,7 @@ export const GET_PRODUCT_TREE_TOOL = {
   name: 'jlc_ecad_get_product_tree',
   title: 'Get product category tree',
   description:
-    'Read the JLC EDA product category tree with GET /api/editor/product/tree. ' + 'Returns the raw JSON response from the editor backend.',
+    'Read the JLC ECAD product category tree with GET /api/editor/product/tree. ' + 'Returns the raw JSON response from the editor backend.',
   inputSchema: z.looseObject({}),
   annotations: {
     readOnlyHint: true,

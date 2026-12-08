@@ -1,13 +1,13 @@
-# jlc-ecad-mcp
+# jlc-ecad-mcp-web
 
 English | [简体中文](./README.md)
 
-[![CI](https://github.com/XiaoMing0000/jlc-ecad-mcp-web/actions/workflows/ci.yml/badge.svg)](https://github.com/XiaoMing0000/jlc-ecad-mcp-web/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/jlc-ecad-mcp.svg)](https://www.npmjs.com/package/jlc-ecad-mcp)
+[![CI](https://github.com/XiaoMing0000/jlc-ecad-mcp-web/actions/workflows/publish.yml/badge.svg)](https://github.com/XiaoMing0000/jlc-ecad-mcp-web/actions/workflows/publish.yml)
+[![npm](https://img.shields.io/npm/v/jlc-ecad-mcp-web.svg)](https://www.npmjs.com/package/jlc-ecad-mcp-web)
 
-An MCP server (stdio) for the [JLC EDA](https://www.jlc-ecad.com/editor) editor backend API.
+An MCP server (stdio) for the [JLC ECAD](https://www.jlc-ecad.com/editor) editor backend API.
 
-> Current version `1.0.0`: 141 tools (hand-written plus the imported desktop catalog); see [Tools](#tools).
+> Current version `1.0.1`: 141 tools (hand-written plus the imported desktop catalog); see [Tools](#tools).
 
 ## Features
 
@@ -29,7 +29,7 @@ An MCP server (stdio) for the [JLC EDA](https://www.jlc-ecad.com/editor) editor 
 **Claude Code:**
 
 ```bash
-claude mcp add jlc-ecad -- npx -y jlc-ecad-mcp
+claude mcp add jlc-ecad -- npx -y jlc-ecad-mcp-web
 ```
 
 **Claude Desktop / Cursor (`mcpServers` config):**
@@ -39,7 +39,7 @@ claude mcp add jlc-ecad -- npx -y jlc-ecad-mcp
   "mcpServers": {
     "jlc-ecad": {
       "command": "npx",
-      "args": ["-y", "jlc-ecad-mcp"]
+      "args": ["-y", "jlc-ecad-mcp-web"]
     }
   }
 }
@@ -50,7 +50,7 @@ claude mcp add jlc-ecad -- npx -y jlc-ecad-mcp
 **Option A: CLI login (recommended)**
 
 ```bash
-npx -y jlc-ecad-mcp login
+npx -y jlc-ecad-mcp-web login
 ```
 
 Flow:
@@ -72,11 +72,11 @@ Flow:
 Options:
 
 ```bash
-npx -y jlc-ecad-mcp login --timeout 600          # Chrome login wait timeout in seconds (default: 300)
-npx -y jlc-ecad-mcp login --profile-dir /tmp/jlc-cdp  # reuse a Chrome profile
-npx -y jlc-ecad-mcp login --chrome /path/to/chrome    # Chrome executable
-npx -y jlc-ecad-mcp login --login-url "https://www.jlc-ecad.com/editor"
-npx -y jlc-ecad-mcp login --cookie "VEN-SESSION=...; VEN-CSRF=..."  # manual Cookie
+npx -y jlc-ecad-mcp-web login --timeout 600          # Chrome login wait timeout in seconds (default: 300)
+npx -y jlc-ecad-mcp-web login --profile-dir /tmp/jlc-cdp  # reuse a Chrome profile
+npx -y jlc-ecad-mcp-web login --chrome /path/to/chrome    # Chrome executable
+npx -y jlc-ecad-mcp-web login --login-url "https://www.jlc-ecad.com/editor"
+npx -y jlc-ecad-mcp-web login --cookie "VEN-SESSION=...; VEN-CSRF=..."  # manual Cookie
 ```
 
 > `--cookie` exposes the cookie in shell history; prefer `JLC_ECAD_COOKIE` or the session file for regular use.
@@ -126,7 +126,7 @@ Ask the model to call `jlc_ecad_get_user`.
 ### Sign out
 
 ```bash
-npx -y jlc-ecad-mcp logout
+npx -y jlc-ecad-mcp-web logout
 ```
 
 This removes the following files from the current config directory and legacy locations:
@@ -141,7 +141,7 @@ editor-cookies.json
 
 ## Tools
 
-The server registers **141** tools: 42 hand-written tools (login/user, five user settings operations, two EDA searches, six web-only parts operations, four product catalog operations, three rights operations, two beta operations, four category operations, one macro data upload, and twelve team management operations) and **99** ECAD tools imported from the JLC ECAD desktop app (`resources/app/server.js`). `client_*` tools are implemented by the desktop app's local server and are not registered; `config_index`, `system_attribute_get_preference`, `system_attribute_get_proxy_url`, `eplan_macro_read`, and `form_copy_form` are also not registered because they only work against the local server or are rejected by the public API.
+The server registers **141** tools: 42 hand-written tools (login/user, five user settings operations, two ECAD searches, six web-only parts operations, four product catalog operations, three rights operations, two beta operations, four category operations, one macro data upload, and twelve team management operations) and **99** ECAD tools imported from the JLC ECAD desktop app (`resources/app/server.js`). `client_*` tools are implemented by the desktop app's local server and are not registered; `config_index`, `system_attribute_get_preference`, `system_attribute_get_proxy_url`, `eplan_macro_read`, and `form_copy_form` are also not registered because they only work against the local server or are rejected by the public API.
 
 | Tool                                   | Description                                                                                                                                                                                       |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -287,7 +287,7 @@ To run a local build, point the client at `node` and `dist/index.js`:
   "mcpServers": {
     "jlc-ecad": {
       "command": "node",
-      "args": ["/absolute/path/to/jlc-ecad-mcp/dist/index.js"]
+      "args": ["/absolute/path/to/jlc-ecad-mcp-web/dist/index.js"]
     }
   }
 }
@@ -301,7 +301,7 @@ node dist/index.js login
 
 ## CI and release
 
-CI runs on pushes to `main` and on pull requests (Node 22 / 24): `fmt:check`, `lint:check`, `smoke`, and `npm pack --dry-run` to verify the published contents. See [.github/workflows/ci.yml](.github/workflows/ci.yml).
+CI runs on pushes to `main` and on pull requests (Node 22 / 24): `fmt:check`, `lint:check`, `smoke`, and `npm pack --dry-run` to verify the published contents. See [.github/workflows/publish.yml](.github/workflows/publish.yml).
 
 Releases are triggered by `vX.Y.Z` tags ([.github/workflows/release.yml](.github/workflows/release.yml)): the workflow checks that the tag matches `package.json` `version`, runs the same checks, builds, publishes with npm Trusted Publishing (OIDC) via `npm publish --access=public`, and creates a GitHub Release.
 
@@ -315,13 +315,13 @@ git push origin main --tags
 
 Before the first release, configure a Trusted Publisher on npm (no `NPM_TOKEN` needed):
 
-- Package: `jlc-ecad-mcp` → Settings → Trusted Publisher → GitHub Actions
+- Package: `jlc-ecad-mcp-web` → Settings → Trusted Publisher → GitHub Actions
 - Organization / User: `XiaoMing0000`
 - Repository: `jlc-ecad-mcp-web`
 - Workflow filename: `release.yml`
 - Environment: leave empty
 
-If `jlc-ecad-mcp` does not exist on npm yet, publish one version with a token (or create the package) before configuring the Trusted Publisher. The release tag must point to a commit containing this `release.yml`, so merge the workflow into `main` before tagging.
+If `jlc-ecad-mcp-web` does not exist on npm yet, publish one version with a token (or create the package) before configuring the Trusted Publisher. The release tag must point to a commit containing this `release.yml`, so merge the workflow into `main` before tagging.
 
 The workflow uses `id-token: write` so npm can generate provenance; the GitHub Release uses the default `GITHUB_TOKEN`.
 
@@ -358,9 +358,9 @@ CLI / MCP tool
 
 - Login uses the Chrome DevTools Protocol; the debugging port is only used for a local temporary profile.
 - Remote debugging exposes browser control, so the Chrome instance is closed after login.
-- This tool only accesses JLC EDA endpoints on behalf of the user and does not bypass authentication.
+- This tool only accesses JLC ECAD endpoints on behalf of the user and does not bypass authentication.
 - Session cookies and both domain cookie snapshots stay on the local machine (`0600`) and are never logged or published with the npm package.
-- Endpoint paths come from the editor frontend bundle and may change when JLC EDA updates. Please open an issue if something breaks.
+- Endpoint paths come from the editor frontend bundle and may change when JLC ECAD updates. Please open an issue if something breaks.
 
 ## License
 

@@ -11,13 +11,13 @@ const USER_PATH = '/api/editor/user';
 
 export const GET_USER_TOOL = {
   name: 'jlc_ecad_get_user',
-  title: 'Get JLC EDA user profile',
+  title: 'Get JLC ECAD user profile',
   description:
-    'Get the profile of the currently logged-in JLC EDA (jlc-ecad.com) user by calling GET /api/editor/user. ' +
-    'Returns the raw JSON response from the JLC EDA editor backend. ' +
+    'Get the profile of the currently logged-in JLC ECAD (jlc-ecad.com) user by calling GET /api/editor/user. ' +
+    'Returns the raw JSON response from the JLC ECAD editor backend. ' +
     `Authentication uses cookies stored locally via JLC_ECAD_COOKIE or ${getSessionFilePath()}. ` +
     'If no valid session is available, ask the user whether they want to sign in. Preferred: run ' +
-    '`npx -y jlc-ecad-mcp login` (or `node dist/index.js login` from the repository) in a terminal, then call this tool again. ' +
+    '`npx -y jlc-ecad-mcp-web login` (or `node dist/index.js login` from the repository) in a terminal, then call this tool again. ' +
     'If the client cannot run shell commands, call jlc_ecad_login with {"confirm": true}.',
   inputSchema: z.looseObject({}),
   annotations: {
@@ -47,7 +47,7 @@ export const ACCEPT_AGREEMENT_TOOL = {
   name: 'jlc_ecad_accept_user_agreement',
   title: 'Accept the user agreement',
   description:
-    'Accept the unified JLC EDA privacy agreement with POST /api/editor/user/agreement. ' + 'Returns the raw JSON response from the editor backend.',
+    'Accept the unified JLC ECAD privacy agreement with POST /api/editor/user/agreement. ' + 'Returns the raw JSON response from the editor backend.',
   inputSchema: z.looseObject({}),
   annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
 };

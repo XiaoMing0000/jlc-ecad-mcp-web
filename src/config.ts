@@ -2,10 +2,10 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 
 /** MCP server name exposed to clients. */
-export const SERVER_NAME = 'jlc-ecad-mcp';
-export const SERVER_TITLE = 'JLC EDA MCP';
+export const SERVER_NAME = 'jlc-ecad-mcp-web';
+export const SERVER_TITLE = 'JLC ECAD MCP';
 
-/** JLC EDA editor origin. */
+/** JLC ECAD editor origin. */
 export const DEFAULT_BASE_URL = 'https://www.jlc-ecad.com';
 export const EDITOR_PATH = '/editor';
 
@@ -32,7 +32,7 @@ export function getCasUrl(): string {
   return normalizeHttpUrl(process.env.JLC_ECAD_CAS_URL, DEFAULT_CAS_URL, 'JLC_ECAD_CAS_URL');
 }
 
-/** CAS application id used by the JLC EDA editor. */
+/** CAS application id used by the JLC ECAD editor. */
 export function getAppId(): string {
   return process.env.JLC_ECAD_APP_ID?.trim() || DEFAULT_APP_ID;
 }

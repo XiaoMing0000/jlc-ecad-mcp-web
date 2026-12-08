@@ -129,8 +129,8 @@ export function createServer(version: string): McpServer {
     },
     {
       instructions:
-        'JLC EDA editor API tools. Authentication uses the locally saved JLC EDA session. ' +
-        'If a tool reports a 401, ask the user whether they want to sign in and prefer `npx -y jlc-ecad-mcp login`. ' +
+        'JLC ECAD editor API tools. Authentication uses the locally saved JLC ECAD session. ' +
+        'If a tool reports a 401, ask the user whether they want to sign in and prefer `npx -y jlc-ecad-mcp-web login`. ' +
         'Destructive tools require {"__confirm": true} after the user confirms. ' +
         'Catalog tools were imported from the JLC ECAD desktop app; tools that only work against its local server are not registered.',
     },

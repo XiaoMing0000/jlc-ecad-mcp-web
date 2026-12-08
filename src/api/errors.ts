@@ -43,11 +43,11 @@ export function buildAuthRequiredMessage(httpStatus?: number, code?: number | st
   const sessionFile = getSessionFilePath();
 
   return [
-    `Not logged in to JLC EDA${status}.`,
+    `Not logged in to JLC ECAD${status}.`,
     '',
     'Ask the user whether they want to sign in. Do not start login automatically.',
     'If yes, run the CLI login in a terminal:',
-    '  npx -y jlc-ecad-mcp login',
+    '  npx -y jlc-ecad-mcp-web login',
     '  (from this repository: node dist/index.js login)',
     `After it completes, call ${retryTool} again.`,
     '',

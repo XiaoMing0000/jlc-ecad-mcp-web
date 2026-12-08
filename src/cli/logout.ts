@@ -4,9 +4,9 @@ import { basename } from 'node:path';
 import { getConfigDir, getEditorCookiesFilePath, getPassportCookiesFilePath, getSessionFilePath } from '../config.js';
 import { getLegacyCookiePaths, getLegacySessionPaths } from '../paths.js';
 
-export const LOGOUT_USAGE = `Usage: jlc-ecad-mcp logout
+export const LOGOUT_USAGE = `Usage: jlc-ecad-mcp-web logout
 
-Remove the locally stored JLC EDA session and cookie snapshots.
+Remove the locally stored JLC ECAD session and cookie snapshots.
 
 This removes:
   - <config-dir>/session.json
@@ -68,12 +68,12 @@ export async function runLogoutCommand(argv: string[]): Promise<number> {
   }
 
   if (removed.length > 0) {
-    process.stdout.write('Removed local JLC EDA credentials:\n');
+    process.stdout.write('Removed local JLC ECAD credentials:\n');
     for (const path of removed) {
       process.stdout.write(`  ${path}\n`);
     }
   } else {
-    process.stdout.write('No local JLC EDA session or cookie files were found.\n');
+    process.stdout.write('No local JLC ECAD session or cookie files were found.\n');
   }
 
   if (failed.length > 0) {

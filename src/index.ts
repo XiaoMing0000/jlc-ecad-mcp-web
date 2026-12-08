@@ -9,15 +9,15 @@ import { logDebug, logError, logInfo } from './logger.js';
 import { createServer } from './server.js';
 import { getPackageVersion } from './version.js';
 
-const USAGE = `jlc-ecad-mcp - MCP server for the JLC EDA editor API
+const USAGE = `jlc-ecad-mcp-web - MCP server for the JLC ECAD editor API
 
 Usage:
-  jlc-ecad-mcp                     Start the MCP server over stdio
-  jlc-ecad-mcp login [opts]        Sign in via Chrome CDP (editor page) and save the session
-  jlc-ecad-mcp logout              Remove local session and cookie files
-  jlc-ecad-mcp cdp-cookies [opts]  Read passport.jlc.com cookies from Chrome via CDP
-  jlc-ecad-mcp --help              Show this help
-  jlc-ecad-mcp --version           Show the version
+  jlc-ecad-mcp-web                     Start the MCP server over stdio
+  jlc-ecad-mcp-web login [opts]        Sign in via Chrome CDP (editor page) and save the session
+  jlc-ecad-mcp-web logout              Remove local session and cookie files
+  jlc-ecad-mcp-web cdp-cookies [opts]  Read passport.jlc.com cookies from Chrome via CDP
+  jlc-ecad-mcp-web --help              Show this help
+  jlc-ecad-mcp-web --version           Show the version
 
 Login options:
   --timeout <seconds>         Chrome login wait timeout (default: 300)
@@ -39,7 +39,7 @@ Environment:
   JLC_ECAD_SESSION_FILE       Session file path (default: ${getSessionFilePath()})
   JLC_ECAD_PASSPORT_COOKIES_FILE  Passport cookie snapshot path
   JLC_ECAD_EDITOR_COOKIES_FILE    Editor cookie snapshot path
-  JLC_ECAD_BASE_URL           JLC EDA base URL
+  JLC_ECAD_BASE_URL           JLC ECAD base URL
   JLC_ECAD_CAS_URL            CAS login center (default: https://passport.jlc.com)
   JLC_ECAD_APP_ID             CAS app id (default: jlc_fa_ecad)
   JLC_ECAD_TIMEOUT_MS         HTTP request timeout

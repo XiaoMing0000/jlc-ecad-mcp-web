@@ -9,12 +9,12 @@ const DEVICES_SEARCH_PATH = '/api/editor/eda/devices/searchByIds';
 
 export const SEARCH_COMPONENTS_TOOL = {
   name: 'jlc_ecad_search_components',
-  title: 'Search JLC EDA components by ID',
+  title: 'Search JLC ECAD components by ID',
   description:
-    'Look up JLC EDA (jlc-ecad.com) components by UUID with POST /api/editor/eda/components/searchByIds. ' +
+    'Look up JLC ECAD (jlc-ecad.com) components by UUID with POST /api/editor/eda/components/searchByIds. ' +
     'Returns the raw JSON response from the editor backend. ' +
-    'Authentication uses the locally saved JLC EDA session; on a 401 ask the user whether they want to sign in ' +
-    'and prefer `npx -y jlc-ecad-mcp login` (or jlc_ecad_login with {"confirm": true}).',
+    'Authentication uses the locally saved JLC ECAD session; on a 401 ask the user whether they want to sign in ' +
+    'and prefer `npx -y jlc-ecad-mcp-web login` (or jlc_ecad_login with {"confirm": true}).',
   inputSchema: z.looseObject({
     path: z.string().describe('Path parameter expected by the editor API; passed through unchanged.'),
     uuids: z.array(z.string()).describe('Component UUIDs to look up.'),
@@ -28,12 +28,12 @@ export const SEARCH_COMPONENTS_TOOL = {
 
 export const SEARCH_DEVICES_TOOL = {
   name: 'jlc_ecad_search_devices',
-  title: 'Search JLC EDA devices by ID',
+  title: 'Search JLC ECAD devices by ID',
   description:
-    'Look up JLC EDA (jlc-ecad.com) devices by UUID with POST /api/editor/eda/devices/searchByIds. ' +
+    'Look up JLC ECAD (jlc-ecad.com) devices by UUID with POST /api/editor/eda/devices/searchByIds. ' +
     'Returns the raw JSON response from the editor backend. ' +
-    'Authentication uses the locally saved JLC EDA session; on a 401 ask the user whether they want to sign in ' +
-    'and prefer `npx -y jlc-ecad-mcp login` (or jlc_ecad_login with {"confirm": true}).',
+    'Authentication uses the locally saved JLC ECAD session; on a 401 ask the user whether they want to sign in ' +
+    'and prefer `npx -y jlc-ecad-mcp-web login` (or jlc_ecad_login with {"confirm": true}).',
   inputSchema: z.looseObject({
     uuids: z.array(z.string()).describe('Device UUIDs to look up.'),
   }),

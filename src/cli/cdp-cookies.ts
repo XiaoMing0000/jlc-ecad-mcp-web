@@ -2,7 +2,7 @@ import { getPassportCookiesFilePath } from '../config.js';
 import { DEFAULT_CDP_PORT, DEFAULT_COOKIE_HOST, fetchCookiesViaCdp } from '../cdp/cookies.js';
 import { readOptionValue } from './options.js';
 
-export const CDP_COOKIES_USAGE = `Usage: jlc-ecad-mcp cdp-cookies [options]
+export const CDP_COOKIES_USAGE = `Usage: jlc-ecad-mcp-web cdp-cookies [options]
 
 Read cookies for passport.jlc.com from a running Chrome via the DevTools Protocol
 (Network.getAllCookies) and save them to a local JSON file.

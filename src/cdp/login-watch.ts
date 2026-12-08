@@ -38,7 +38,7 @@ interface NetworkLoadingFinished {
 }
 
 /**
- * Open the JLC EDA editor in Chrome, wait for a successful
+ * Open the JLC ECAD editor in Chrome, wait for a successful
  * https://www.jlc-ecad.com/api/editor/user response, then save:
  *
  *   - passport.jlc.com cookies to ./.jlc-ecad-mcp/passport-cookies.json

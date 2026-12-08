@@ -1,13 +1,13 @@
-# jlc-ecad-mcp
+# jlc-ecad-mcp-web
 
 [English](./README.en.md) | 简体中文
 
-[![CI](https://github.com/XiaoMing0000/jlc-ecad-mcp-web/actions/workflows/ci.yml/badge.svg)](https://github.com/XiaoMing0000/jlc-ecad-mcp-web/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/jlc-ecad-mcp.svg)](https://www.npmjs.com/package/jlc-ecad-mcp)
+[![CI](https://github.com/XiaoMing0000/jlc-ecad-mcp-web/actions/workflows/publish.yml/badge.svg)](https://github.com/XiaoMing0000/jlc-ecad-mcp-web/actions/workflows/publish.yml)
+[![npm](https://img.shields.io/npm/v/jlc-ecad-mcp-web.svg)](https://www.npmjs.com/package/jlc-ecad-mcp-web)
 
-用于 [JLC EDA（嘉立创 EDA）](https://www.jlc-ecad.com/editor) 后端接口的 MCP Server，通过 **stdio** 与 AI 客户端通信。
+用于 [JLC ECAD（嘉立创 ECAD）](https://www.jlc-ecad.com/editor) 后端接口的 MCP Server，通过 **stdio** 与 AI 客户端通信。
 
-> 当前版本 `1.0.0`：覆盖 141 个工具（手写 + 桌面端迁移），详见[提供的工具](#提供的工具)。
+> 当前版本 `1.0.1`：覆盖 141 个工具（手写 + 桌面端迁移），详见[提供的工具](#提供的工具)。
 
 ## 功能
 
@@ -29,7 +29,7 @@
 **Claude Code：**
 
 ```bash
-claude mcp add jlc-ecad -- npx -y jlc-ecad-mcp
+claude mcp add jlc-ecad -- npx -y jlc-ecad-mcp-web
 ```
 
 **Claude Desktop / Cursor（`mcpServers` 配置）：**
@@ -39,7 +39,7 @@ claude mcp add jlc-ecad -- npx -y jlc-ecad-mcp
   "mcpServers": {
     "jlc-ecad": {
       "command": "npx",
-      "args": ["-y", "jlc-ecad-mcp"]
+      "args": ["-y", "jlc-ecad-mcp-web"]
     }
   }
 }
@@ -50,7 +50,7 @@ claude mcp add jlc-ecad -- npx -y jlc-ecad-mcp
 **方式 A：CLI 登录（推荐）**
 
 ```bash
-npx -y jlc-ecad-mcp login
+npx -y jlc-ecad-mcp-web login
 ```
 
 流程：
@@ -72,11 +72,11 @@ npx -y jlc-ecad-mcp login
 可选参数：
 
 ```bash
-npx -y jlc-ecad-mcp login --timeout 600          # Chrome 登录等待超时（秒），默认 300
-npx -y jlc-ecad-mcp login --profile-dir /tmp/jlc-cdp  # 复用 Chrome profile
-npx -y jlc-ecad-mcp login --chrome /path/to/chrome    # 指定 Chrome 可执行文件
-npx -y jlc-ecad-mcp login --login-url "https://www.jlc-ecad.com/editor"
-npx -y jlc-ecad-mcp login --cookie "VEN-SESSION=...; VEN-CSRF=..."  # 手动 Cookie
+npx -y jlc-ecad-mcp-web login --timeout 600          # Chrome 登录等待超时（秒），默认 300
+npx -y jlc-ecad-mcp-web login --profile-dir /tmp/jlc-cdp  # 复用 Chrome profile
+npx -y jlc-ecad-mcp-web login --chrome /path/to/chrome    # 指定 Chrome 可执行文件
+npx -y jlc-ecad-mcp-web login --login-url "https://www.jlc-ecad.com/editor"
+npx -y jlc-ecad-mcp-web login --cookie "VEN-SESSION=...; VEN-CSRF=..."  # 手动 Cookie
 ```
 
 > `--cookie` 会把 Cookie 暴露在 shell 历史中，仅建议在临时终端使用。
@@ -126,7 +126,7 @@ node dist/index.js cdp-cookies --port 9222
 ### 退出登录
 
 ```bash
-npx -y jlc-ecad-mcp logout
+npx -y jlc-ecad-mcp-web logout
 ```
 
 会删除当前配置目录及旧目录中的：
@@ -141,7 +141,7 @@ editor-cookies.json
 
 ## 提供的工具
 
-MCP 服务注册了 **141** 个工具：42 个手写工具（登录/用户 3 个 + 用户设置 5 个 + EDA 检索 2 个 + 部件 Web 操作 6 个 + 产品目录 4 个 + 权益 3 个 + 公测 2 个 + 分类 4 个 + 宏上传 1 个 + 团队管理 12 个），以及从 JLC ECAD 桌面端 `resources/app/server.js` 迁移的 **99** 个 ECAD 工具。`client_*` 仅由桌面端本地服务实现，未注册；`config_index`、`system_attribute_get_preference`、`system_attribute_get_proxy_url`、`eplan_macro_read`、`form_copy_form` 要么仅本地可用、要么线上接口不可用，同样未注册。
+MCP 服务注册了 **141** 个工具：42 个手写工具（登录/用户 3 个 + 用户设置 5 个 + ECAD 检索 2 个 + 部件 Web 操作 6 个 + 产品目录 4 个 + 权益 3 个 + 公测 2 个 + 分类 4 个 + 宏上传 1 个 + 团队管理 12 个），以及从 JLC ECAD 桌面端 `resources/app/server.js` 迁移的 **99** 个 ECAD 工具。`client_*` 仅由桌面端本地服务实现，未注册；`config_index`、`system_attribute_get_preference`、`system_attribute_get_proxy_url`、`eplan_macro_read`、`form_copy_form` 要么仅本地可用、要么线上接口不可用，同样未注册。
 
 | 工具                                   | 说明                                                                                                                                                           |
 | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -287,7 +287,7 @@ pnpm run fmt          # 格式化
   "mcpServers": {
     "jlc-ecad": {
       "command": "node",
-      "args": ["/absolute/path/to/jlc-ecad-mcp/dist/index.js"]
+      "args": ["/absolute/path/to/jlc-ecad-mcp-web/dist/index.js"]
     }
   }
 }
@@ -301,7 +301,7 @@ node dist/index.js login
 
 ## CI 与发布
 
-CI 在 push 到 `main` 和 PR 时运行（Node 22 / 24）：`fmt:check`、`lint:check`、`smoke`，并执行 `npm pack --dry-run` 校验发布内容。工作流见 [.github/workflows/ci.yml](.github/workflows/ci.yml)。
+CI 在 push 到 `main` 和 PR 时运行（Node 22 / 24）：`fmt:check`、`lint:check`、`smoke`，并执行 `npm pack --dry-run` 校验发布内容。工作流见 [.github/workflows/publish.yml](.github/workflows/publish.yml)。
 
 发布由 `vX.Y.Z` 标签触发（[.github/workflows/release.yml](.github/workflows/release.yml)）：校验标签与 `package.json` 的 `version` 一致，运行同样的检查，构建后用 npm Trusted Publishing（OIDC）执行 `npm publish --access=public`，并创建 GitHub Release。
 
@@ -315,13 +315,13 @@ git push origin main --tags
 
 首次发布前，在 npm 包设置中配置 Trusted Publisher（无需 `NPM_TOKEN`）：
 
-- Package：`jlc-ecad-mcp` → Settings → Trusted Publisher → GitHub Actions
+- Package：`jlc-ecad-mcp-web` → Settings → Trusted Publisher → GitHub Actions
 - Organization / User：`XiaoMing0000`
 - Repository：`jlc-ecad-mcp-web`
 - Workflow filename：`release.yml`
 - Environment：留空
 
-如果 npm 上还没有 `jlc-ecad-mcp` 这个包，需要先用 token 发布一次（或先在 npm 创建包），再配置 Trusted Publisher。发布标签必须指向包含当前 `release.yml` 的提交，因此先把本工作流合并到 `main` 再打标签。
+如果 npm 上还没有 `jlc-ecad-mcp-web` 这个包，需要先用 token 发布一次（或先在 npm 创建包），再配置 Trusted Publisher。发布标签必须指向包含当前 `release.yml` 的提交，因此先把本工作流合并到 `main` 再打标签。
 
 `release.yml` 使用 `id-token: write` 让 npm 生成 provenance；GitHub Release 使用默认 `GITHUB_TOKEN`。
 
@@ -358,9 +358,9 @@ CLI / MCP 工具
 
 - 登录通过 Chrome DevTools Protocol 完成；远程调试端口只用于本机临时 profile。
 - Chrome 远程调试会暴露浏览器控制能力，登录完成后会关闭该 Chrome 实例。
-- 本工具只代表用户本人访问其有权访问的 JLC EDA 接口，不绕过网站鉴权。
+- 本工具只代表用户本人访问其有权访问的 JLC ECAD 接口，不绕过网站鉴权。
 - 会话 Cookie 与两个域名的 Cookie 快照仅保存在本机（`0600`），不会被写入日志或随 npm 包发布。
-- 接口路径来自网站前端 bundle，可能随 JLC EDA 更新而变化；如遇接口调整请提交 Issue。
+- 接口路径来自网站前端 bundle，可能随 JLC ECAD 更新而变化；如遇接口调整请提交 Issue。
 
 ## 许可证
 

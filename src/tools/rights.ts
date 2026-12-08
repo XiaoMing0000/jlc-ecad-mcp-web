@@ -13,7 +13,7 @@ export const GET_OFFICIAL_ACCOUNT_QRCODE_TOOL = {
   name: 'jlc_ecad_get_official_account_qrcode',
   title: 'Get official account QR code',
   description:
-    'Read the JLC EDA official-account follow QR code with GET /api/editor/erp/ecad/qrcode. ' +
+    'Read the JLC ECAD official-account follow QR code with GET /api/editor/erp/ecad/qrcode. ' +
     'Returns an image when the backend serves one, otherwise the raw JSON response.',
   inputSchema: z.looseObject({}),
   annotations: {

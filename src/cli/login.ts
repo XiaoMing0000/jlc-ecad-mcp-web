@@ -6,9 +6,9 @@ import { SessionLoadError } from '../session.js';
 import { isRecord } from '../utils.js';
 import { readOptionValue } from './options.js';
 
-export const LOGIN_USAGE = `Usage: jlc-ecad-mcp login [options]
+export const LOGIN_USAGE = `Usage: jlc-ecad-mcp-web login [options]
 
-Sign in to JLC EDA. It tries the current session, saved editor cookies, and saved
+Sign in to JLC ECAD. It tries the current session, saved editor cookies, and saved
 passport cookies first. If all fail, it opens https://www.jlc-ecad.com/editor in
 Chrome via CDP, waits for a successful GET /api/editor/user response, saves the
 passport.jlc.com and www.jlc-ecad.com cookies, then closes Chrome.
@@ -118,12 +118,12 @@ export async function runLoginCommand(argv: string[]): Promise<number> {
       return 0;
     } catch (error) {
       process.stderr.write(`Login failed: ${error instanceof Error ? error.message : String(error)}\n`);
-      process.stderr.write('Make sure the cookie includes the authenticated VEN-SESSION value from the JLC EDA site.\n');
+      process.stderr.write('Make sure the cookie includes the authenticated VEN-SESSION value from the JLC ECAD site.\n');
       return 1;
     }
   }
 
-  process.stdout.write('Signing in to JLC EDA...\n');
+  process.stdout.write('Signing in to JLC ECAD...\n');
   process.stdout.write('Trying current session, saved editor cookies, and saved passport cookies; Chrome opens only if all fail.\n');
   process.stdout.write(`If Chrome opens, sign in at: ${editorUrl ?? DEFAULT_EDITOR_URL}\n`);
   process.stdout.write('Note: this uses a temporary Chrome profile; sign in in the newly opened window.\n');
@@ -142,7 +142,7 @@ export async function runLoginCommand(argv: string[]): Promise<number> {
   } catch (error) {
     process.stderr.write(`Login failed: ${error instanceof Error ? error.message : String(error)}\n`);
     if (error instanceof SessionLoadError) {
-      process.stderr.write('Fix or remove the invalid session file, or run `jlc-ecad-mcp logout`.\n');
+      process.stderr.write('Fix or remove the invalid session file, or run `jlc-ecad-mcp-web logout`.\n');
     } else {
       process.stderr.write('Make sure Chrome is available and remote debugging is allowed; try --chrome <path> or --profile-dir <dir>.\n');
     }

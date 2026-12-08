@@ -759,7 +759,7 @@ async function main(): Promise<void> {
   lines.push('| 表单详情 | `GET /api/editor/forms` | `{uuid}` |');
   lines.push('| 表单历史 | `GET /api/editor/forms/{uuid}/histories/{historyUuid}` | 路径参数 |');
   lines.push('| 团队 | `GET /api/editor/teams`、`GET /api/editor/teams/otherTeams` | `{pageSize, page}` |');
-  lines.push('| EDA 搜索 | `POST /api/editor/eda/{devices,components}/searchByIds` | 对象透传（`path` 语义仍未确认） |');
+  lines.push('| ECAD 搜索 | `POST /api/editor/eda/{devices,components}/searchByIds` | 对象透传（`path` 语义仍未确认） |');
   lines.push('');
 
   lines.push('## 重复/重叠工具');

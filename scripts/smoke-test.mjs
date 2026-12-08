@@ -397,7 +397,7 @@ async function callTool(client) {
 {
   const client = makeClient({});
   const init = await client.request('initialize', initialize);
-  assert.equal(init.result.serverInfo.name, 'jlc-ecad-mcp');
+  assert.equal(init.result.serverInfo.name, 'jlc-ecad-mcp-web');
   client.notify('notifications/initialized', {});
 
   const list = await client.request('tools/list', {});
@@ -423,7 +423,7 @@ async function callTool(client) {
   const call = await callTool(client);
   assert.equal(call.result.isError, true);
   const text = call.result.content[0].text;
-  assert.match(text, /Not logged in to JLC EDA/);
+  assert.match(text, /Not logged in to JLC ECAD/);
   assert.match(text, /Response body:/);
   assert.match(text, /"success": false/);
   assert.match(text, /"code": 401/);
@@ -565,7 +565,7 @@ async function callTool(client) {
   const confirmPrompt = await client.request('tools/call', { name: 'jlc_ecad_login', arguments: {} });
   assert.equal(confirmPrompt.result.isError, undefined);
   assert.match(confirmPrompt.result.content[0].text, /explicit user confirmation/i);
-  assert.match(confirmPrompt.result.content[0].text, /npx -y jlc-ecad-mcp login/);
+  assert.match(confirmPrompt.result.content[0].text, /npx -y jlc-ecad-mcp-web login/);
   assert.match(confirmPrompt.result.content[0].text, /confirm.*true/i);
 
   const loginCall = await client.request('tools/call', { name: 'jlc_ecad_login', arguments: { confirm: true } });
@@ -795,13 +795,13 @@ async function callTool(client) {
 
   const exitCode = await new Promise((resolve) => cli.once('exit', resolve));
   assert.equal(exitCode, 0, `CLI logout failed\nstdout:\n${stdout}\nstderr:\n${stderr}`);
-  assert.match(stdout, /Removed local JLC EDA credentials/);
+  assert.match(stdout, /Removed local JLC ECAD credentials/);
   for (const file of files) {
     assert.equal(existsSync(file), false, `${file} should be removed`);
   }
 }
 
-// 12) Hand-written EDA search tools post their JSON body to the editor API.
+// 12) Hand-written ECAD search tools post their JSON body to the editor API.
 {
   const client = makeClient({ JLC_ECAD_COOKIE: 'VEN-SESSION=valid' });
   await client.request('initialize', initialize);

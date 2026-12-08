@@ -42,7 +42,7 @@ export interface ApiRequestOptions {
 }
 
 /**
- * Call a JLC EDA editor API endpoint.
+ * Call a JLC ECAD editor API endpoint.
  *
  * The endpoint is authenticated by cookies only (the editor frontend does not
  * send an Authorization header). Every call reloads the session so users can
@@ -95,10 +95,10 @@ export async function apiRequest(options: ApiRequestOptions): Promise<ApiRawResp
     response = await fetch(url, init);
   } catch (error) {
     if (error instanceof Error && (error.name === 'TimeoutError' || error.name === 'AbortError')) {
-      throw new JlcEcadApiError(`Request to JLC EDA timed out after ${timeoutMs} ms.`, { cause: error });
+      throw new JlcEcadApiError(`Request to JLC ECAD timed out after ${timeoutMs} ms.`, { cause: error });
     }
     const reason = error instanceof Error ? error.message : String(error);
-    throw new JlcEcadApiError(`Failed to reach JLC EDA: ${reason}`, { cause: error });
+    throw new JlcEcadApiError(`Failed to reach JLC ECAD: ${reason}`, { cause: error });
   }
 
   // The editor backend sometimes returns raw gzip bytes with
@@ -126,7 +126,7 @@ export async function apiRequest(options: ApiRequestOptions): Promise<ApiRawResp
 
   if (!response.ok) {
     const detail = parsed.isJson ? extractErrorMessage(parsed.data) : undefined;
-    throw new JlcEcadApiError(`JLC EDA API request failed (HTTP ${response.status}${detail ? `: ${detail}` : ''}).`, {
+    throw new JlcEcadApiError(`JLC ECAD API request failed (HTTP ${response.status}${detail ? `: ${detail}` : ''}).`, {
       httpStatus: response.status,
       code: normalizeCode(businessCode),
       body: bodyForError,
@@ -137,7 +137,7 @@ export async function apiRequest(options: ApiRequestOptions): Promise<ApiRawResp
     const code = normalizeCode(businessCode);
     const detail = extractErrorMessage(parsed.data);
     const codeText = code === undefined ? '' : ` (code ${String(code)})`;
-    throw new JlcEcadApiError(`JLC EDA API error${codeText}${detail ? `: ${detail}` : ''}.`, {
+    throw new JlcEcadApiError(`JLC ECAD API error${codeText}${detail ? `: ${detail}` : ''}.`, {
       httpStatus: response.status,
       code,
       body: parsed.data,
@@ -145,7 +145,7 @@ export async function apiRequest(options: ApiRequestOptions): Promise<ApiRawResp
   }
 
   if (options.requireJson && !parsed.isJson && text.trim() !== '') {
-    throw new JlcEcadApiError(`JLC EDA returned a non-JSON response (HTTP ${response.status}): ${truncate(text)}`, {
+    throw new JlcEcadApiError(`JLC ECAD returned a non-JSON response (HTTP ${response.status}): ${truncate(text)}`, {
       httpStatus: response.status,
       body: text.slice(0, 300),
     });
@@ -162,7 +162,7 @@ export async function apiRequest(options: ApiRequestOptions): Promise<ApiRawResp
 }
 
 /**
- * GET a JLC EDA editor API endpoint and require a JSON response.
+ * GET a JLC ECAD editor API endpoint and require a JSON response.
  * Kept as a small wrapper for existing callers that only need the parsed body.
  */
 export async function apiGet<T = unknown>(path: string, query?: QueryParams): Promise<ApiResponse<T>> {
