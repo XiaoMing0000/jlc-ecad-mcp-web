@@ -8,7 +8,7 @@
     ".": "./dist/index.js"
   },
   "bin": {
-    "jlc-ecad-mcp-web": "./dist/index.js"
+    "jlc-ecad-mcp-web": "dist/index.js"
   },
   "files": [
     "dist",
